@@ -1,13 +1,16 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>أريس الخزائن | أثاث منزل أنيق ومريح - السعودية</title>
-  <!-- Google Fonts + Font Awesome -->
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>أريس الخزائن | أثاث منزل أنيق - السعودية</title>
+  <!-- Preconnect for faster font loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Google Fonts + Font Awesome (optimized) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Swiper CSS -->
+  <!-- Swiper CSS (lightweight) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <style>
     * {
@@ -21,33 +24,27 @@
       background-color: #fef9ef;
       color: #2c2b28;
       scroll-behavior: smooth;
+      opacity: 0;
+      animation: pageFadeIn 0.4s ease forwards;
+    }
+
+    @keyframes pageFadeIn {
+      to { opacity: 1; }
     }
 
     :root {
       --gold: #E3B23C;
       --dark-gold: #c9941e;
-      --sand: #f3e9d2;
-      --charcoal: #2e2a28;
-      --light-bg: #fffaf2;
+      --gold-glow: rgba(227, 178, 60, 0.6);
     }
 
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #e6dacf;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--gold);
-      border-radius: 10px;
-    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #e6dacf; }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+    a { text-decoration: none; color: inherit; }
 
-    /* welcome overlay */
+    /* WELCOME OVERLAY - CIRCLE LOGO WITH GOLDEN OUTER GLOW */
     .welcome-overlay {
       position: fixed;
       top: 0;
@@ -60,38 +57,69 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      backdrop-filter: blur(2px);
+    }
+    /* الحاوية الدائرية للوجو */
+    .logo-circle-wrapper {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: #fffef7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 0 rgba(227, 178, 60, 0);
+      animation: goldenPulse 1.2s ease-out infinite, floatGlow 0.8s ease-out forwards;
+      transition: box-shadow 0.2s;
     }
     .welcome-logo {
-      width: 150px;
-      animation: floatGlow 1s ease-out forwards;
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #fcf5e8;
+      padding: 12px;
+      transition: transform 0.3s;
+    }
+    /* الإضاءة الذهبية الخارجية */
+    @keyframes goldenPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(227, 178, 60, 0.4), 0 0 0 0 rgba(227, 178, 60, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 0 18px rgba(227, 178, 60, 0.15), 0 0 0 8px rgba(227, 178, 60, 0.3);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(227, 178, 60, 0), 0 0 0 0 rgba(227, 178, 60, 0);
+      }
+    }
+    @keyframes floatGlow {
+      0% { transform: scale(0.7); opacity: 0; }
+      80% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
     }
     .welcome-text {
       margin-top: 2rem;
-      font-size: 2rem;
+      font-size: 1.8rem;
       font-weight: 800;
       background: linear-gradient(135deg, #E3B23C, #b37b2e);
       background-clip: text;
       -webkit-background-clip: text;
       color: transparent;
-      animation: fadeInUp 1s ease-out 0.3s both;
-    }
-    @keyframes floatGlow {
-      0% { transform: scale(0.7) translateY(30px); opacity: 0; filter: blur(4px);}
-      60% { transform: scale(1.05); opacity: 1;}
-      100% { transform: scale(1); opacity: 1;}
+      animation: fadeInUp 0.8s ease-out 0.2s both;
     }
     @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(25px);}
+      from { opacity: 0; transform: translateY(20px);}
       to { opacity: 1; transform: translateY(0);}
     }
 
-    /* navbar */
+    /* Navbar */
     .navbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1rem 5%;
+      padding: 0.8rem 5%;
       background: rgba(255, 250, 242, 0.96);
       backdrop-filter: blur(12px);
       position: sticky;
@@ -102,14 +130,19 @@
     .logo-area {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .logo-area img {
-      height: 50px;
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      padding: 3px;
     }
     .brand-name {
       font-weight: 800;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       color: #2e2a28;
     }
     .brand-name span {
@@ -117,105 +150,97 @@
     }
     .nav-links {
       display: flex;
-      gap: 2.2rem;
+      gap: 2rem;
       position: relative;
     }
     .nav-item {
       font-weight: 600;
-      font-size: 1.05rem;
+      font-size: 1rem;
       padding: 0.5rem 0;
       cursor: pointer;
       position: relative;
     }
-    .nav-item a {
-      color: #2e2a28;
-    }
-    .nav-item.active-glow a {
-      color: var(--gold);
-    }
+    .nav-item a { color: #2e2a28; transition: 0.2s; }
+    .nav-item.active-glow a { color: var(--gold); }
     .glow-underline {
       position: absolute;
       bottom: -6px;
       right: 0;
-      height: 3.5px;
+      height: 3px;
       background: linear-gradient(90deg, #E3B23C, #f5d742);
       border-radius: 4px;
-      transition: 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      transition: 0.25s ease;
       width: 0;
-      box-shadow: 0 0 8px rgba(227, 178, 60, 0.7);
+      box-shadow: 0 0 6px var(--gold);
     }
     .hero-img {
       width: 100%;
-      max-height: 550px;
+      max-height: 480px;
       object-fit: cover;
-      border-radius: 0 0 48px 48px;
+      border-radius: 0 0 40px 40px;
       display: block;
     }
     .container {
       max-width: 1300px;
       margin: 0 auto;
-      padding: 3rem 2rem;
+      padding: 2.5rem 2rem;
     }
     .section-title {
-      font-size: 2.5rem;
+      font-size: 2.2rem;
       font-weight: 800;
       margin-bottom: 1rem;
-      position: relative;
       display: inline-block;
+      position: relative;
     }
     .section-title:after {
       content: '';
       position: absolute;
-      bottom: -12px;
+      bottom: -10px;
       right: 0;
-      width: 70px;
-      height: 4px;
+      width: 60px;
+      height: 3px;
       background: var(--gold);
-      border-radius: 4px;
+      border-radius: 3px;
     }
     .about-grid {
-      background: #ffffffc9;
-      border-radius: 36px;
-      padding: 2rem;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.02);
-      font-size: 1.1rem;
-      line-height: 1.75;
+      background: rgba(255,255,245,0.9);
+      border-radius: 32px;
+      padding: 1.8rem;
+      line-height: 1.7;
+      font-size: 1rem;
     }
-    .highlight {
-      color: var(--gold);
-      font-weight: 700;
-    }
-    /* swiper gallery */
+    .highlight { color: var(--gold); font-weight: 700; }
+
+    /* Swiper Gallery */
     .swiper {
       width: 100%;
-      padding: 20px 0 55px;
+      padding: 15px 0 45px;
     }
     .swiper-slide img {
       width: 100%;
-      height: 320px;
+      height: 300px;
       object-fit: cover;
       border-radius: 24px;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.1);
-      transition: 0.25s;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+      transition: 0.2s;
       border: 3px solid transparent;
       cursor: pointer;
     }
     .swiper-slide img.active-border {
       border: 4px solid var(--gold);
-      box-shadow: 0 0 0 3px rgba(227, 178, 60, 0.4);
-      transform: scale(1.01);
+      box-shadow: 0 0 0 2px rgba(227,178,60,0.5);
     }
     @media (max-width: 768px) {
-      .swiper-slide img { height: 260px; }
+      .swiper-slide img { height: 240px; }
     }
     .expertise-card {
-      background: linear-gradient(135deg, #fff6e8, #fff0df);
-      border-radius: 48px;
-      padding: 2.5rem;
+      background: linear-gradient(125deg, #fff6e8, #fff0df);
+      border-radius: 44px;
+      padding: 2rem;
       text-align: center;
     }
     .years-badge {
-      font-size: 5rem;
+      font-size: 4.5rem;
       font-weight: 800;
       background: linear-gradient(135deg, #c9941e, #E3B23C);
       background-clip: text;
@@ -225,42 +250,43 @@
     .contact-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 2rem;
-      margin-top: 1.5rem;
+      gap: 1.8rem;
+      margin-top: 1rem;
     }
     .contact-form, .contact-info {
       flex: 1;
       background: white;
       border-radius: 32px;
-      padding: 2rem;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      padding: 1.8rem;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.03);
     }
     .form-group {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.2rem;
     }
     input, textarea {
       width: 100%;
-      padding: 14px 18px;
+      padding: 12px 16px;
       border: 1px solid #e1cfb5;
       border-radius: 40px;
       font-family: 'Cairo', sans-serif;
       background: #fefaf5;
+      font-size: 0.95rem;
     }
     input:focus, textarea:focus {
       border-color: var(--gold);
       outline: none;
-      box-shadow: 0 0 0 3px rgba(227,178,60,0.2);
+      box-shadow: 0 0 0 2px rgba(227,178,60,0.2);
     }
     .btn-gold {
       background: var(--gold);
       border: none;
-      padding: 12px 24px;
+      padding: 12px 20px;
       font-weight: 700;
       border-radius: 40px;
       width: 100%;
       cursor: pointer;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1rem;
       transition: 0.2s;
       display: flex;
       align-items: center;
@@ -274,54 +300,55 @@
     .social-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.8rem;
       margin-top: 1rem;
     }
     .social-icon {
       background: #fff;
-      padding: 8px 18px;
+      padding: 6px 16px;
       border-radius: 40px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       border: 1px solid #ebdccb;
       transition: 0.2s;
+      font-size: 0.85rem;
     }
-    .social-icon i {
-      color: var(--gold);
-    }
-    .social-icon:hover {
-      background: var(--gold);
-      color: white;
-    }
+    .social-icon i { color: var(--gold); }
+    .social-icon:hover { background: var(--gold); color: white; }
     footer {
       text-align: center;
-      padding: 2rem;
+      padding: 1.5rem;
       background: #2e2a28;
       color: #cfc9c0;
+      font-size: 0.85rem;
     }
-    @media (max-width: 860px) {
-      .navbar {
-        flex-direction: column;
-        gap: 12px;
-      }
-      .nav-links {
-        gap: 1.2rem;
-      }
+    @media (max-width: 800px) {
+      .navbar { flex-direction: column; gap: 10px; }
+      .nav-links { gap: 1.2rem; }
+      .section-title { font-size: 1.8rem; }
+      .container { padding: 1.8rem; }
+    }
+    /* تحسين سرعة التحميل: lazy loading للصور */
+    img[loading="lazy"] {
+      background: #f3e9d2;
     }
   </style>
 </head>
 <body>
 
+<!-- welcome overlay مع لوجو دائري وإضاءة ذهبية خارجية -->
 <div id="welcomeOverlay" class="welcome-overlay">
-  <img class="welcome-logo" src="https://i.ibb.co/zV7BWJdS/1.png" alt="شعار أريس الخزائن">
+  <div class="logo-circle-wrapper">
+    <img class="welcome-logo" src="https://i.ibb.co/zV7BWJdS/1.png" alt="أريس الخزائن - شعار دائري" loading="eager">
+  </div>
   <div class="welcome-text">✨ أهلاً بك في أريس الخزائن ✨</div>
 </div>
 
-<main id="mainContent" style="opacity:0; transition: opacity 0.6s ease;">
+<main id="mainContent" style="opacity:0; transition: opacity 0.4s ease;">
 <nav class="navbar">
   <div class="logo-area">
-    <img src="https://i.ibb.co/zV7BWJdS/1.png" alt="logo">
+    <img src="https://i.ibb.co/zV7BWJdS/1.png" alt="logo circle" loading="eager">
     <div class="brand-name">أريس <span>الخزائن</span></div>
   </div>
   <div class="nav-links" id="navLinks">
@@ -334,22 +361,20 @@
 </nav>
 
 <section class="hero">
-  <img class="hero-img" src="https://i.ibb.co/FkRR1Tt6/1.png" alt="خلفية أريس الخزائن">
+  <img class="hero-img" src="https://i.ibb.co/FkRR1Tt6/1.png" alt="خلفية أريس الخزائن" loading="eager">
 </section>
 
-<!-- قسم عن البراند -->
 <div class="container" id="about">
   <h2 class="section-title">عن أريس الخزائن</h2>
   <div class="about-grid">
     <p><span class="highlight">أريس الخزائن</span> ليست مجرد علامة تجارية للأثاث المنزلي في السعودية، بل هي تجسيد للفخامة العصرية والراحة. نقدم تصاميم عصرية فريدة تجمع بين الخشب الفاخر واللمسات الذهبية. كل قطعة أثاث تحكي قصة إتقان وابتكار، لتحويل منزلك إلى ملاذ أنيق. في <strong>أريس الخزائن</strong> ندرك أن الأثاث هو روح المنزل، لذلك نستخدم أجود الخامات ونواكب أحدث صيحات التصميم الداخلي لتقديم ديكورات تناسب الأذواق السعودية الأصيلة. سواء كنت تبحث عن غرف نوم هادئة أو غرف معيشة مفعمة بالحياة أو خزائن عصرية، نصنع المستحيل ليكون أثاث أحلامك حقيقة.</p>
-    <p style="margin-top: 15px;">نسعى لنكون الوجهة الأولى لكل من يريد تجربة فريدة في عالم الأثاث المنزلي بالسعودية، نجمع بين الأناقة والعملية. <strong>أريس الخزائن</strong> حيث الجودة والتصميم يلتقيان.</p>
+    <p style="margin-top: 14px;">نسعى لنكون الوجهة الأولى لكل من يريد تجربة فريدة في عالم الأثاث المنزلي بالسعودية، نجمع بين الأناقة والعملية. <strong>أريس الخزائن</strong> حيث الجودة والتصميم يلتقيان.</p>
   </div>
 </div>
 
-<!-- قسم أعمالنا (كاروسيل) -->
 <div class="container" id="portfolio">
   <h2 class="section-title">أعمالنا المميزة</h2>
-  <p style="margin-bottom: 1.2rem; color:#5e5546;">✨ اضغط على أي صورة ليظهر إطار ذهبي – كل تحفة فنية بتصميم حصري ✨</p>
+  <p style="margin-bottom: 1rem; color:#5e5546;">✨ اضغط على أي تحفة ذهبية ليظهر إطار ذهبي ✨</p>
   <div class="swiper portfolioSwiper">
     <div class="swiper-wrapper" id="galleryDynamic"></div>
     <div class="swiper-pagination"></div>
@@ -358,68 +383,55 @@
   </div>
 </div>
 
-<!-- قسم الخبرة 20 عام -->
 <div class="container" id="expertise">
   <h2 class="section-title">خبراتنا تمتد لعقدين</h2>
   <div class="expertise-card">
-    <div class="years-badge">20 <span style="font-size:2rem;">عاماً</span></div>
-    <h3 style="font-size:1.8rem; margin:0.5rem 0;">من الخبرة في صناعة الأثاث الفاخر</h3>
-    <div style="max-width:800px; margin:auto; font-size:1.05rem;">
-      <p>تأسست <strong>أريس الخزائن</strong> على يد حرفيين متمرسين، وحققنا خلال 20 عاماً سمعة استثنائية في تصميم وتنفيذ الأثاث المنزلي الراقي في السعودية. مسيرتنا الطويلة أثبتت جدارتنا في تحويل الأفكار إلى قطع فنية تدمج بين الأصالة والحداثة. نفخر بأننا نمتلك خبرة تمتد لعشرين عاماً من الابتكار والالتزام بمواعيد التسليم، ورضا آلاف العملاء. مع أريس الخزائن، أنت لا تشتري أثاثاً فقط، بل تراثاً من التميز والحرفية.</p>
+    <div class="years-badge">20 <span style="font-size:1.8rem;">عاماً</span></div>
+    <h3 style="font-size:1.6rem; margin:0.3rem 0;">خبرة & إتقان في صناعة الأثاث الفاخر</h3>
+    <div style="max-width:750px; margin:auto; font-size:1rem;">
+      <p>تأسست <strong>أريس الخزائن</strong> على يد حرفيين متمرسين، وحققنا خلال 20 عاماً سمعة استثنائية في تصميم وتنفيذ الأثاث المنزلي الراقي في السعودية. مسيرتنا الطويلة أثبتت جدارتنا في تحويل الأفكار إلى قطع فنية تدمج الأصالة والحداثة. نفخر بخبرة تمتد لعشرين عاماً من الابتكار، رضا آلاف العملاء، والشفافية في التسليم. مع أريس الخزائن، أنت لا تشتري أثاثاً فقط، بل تراثاً من التميز.</p>
     </div>
   </div>
 </div>
 
-<!-- قسم التواصل - نموذج يرسل مباشرة إلى واتساب الأعمال -->
 <div class="container" id="contact">
   <h2 class="section-title">تواصل مع فريقنا</h2>
   <div class="contact-row">
     <div class="contact-form">
-      <h3 style="margin-bottom: 1rem;">📝 اطلب تصميماً أو استشارة</h3>
+      <h3 style="margin-bottom: 1rem;">📝 طلب تصميم أو استشارة</h3>
       <form id="whatsappForm">
-        <div class="form-group">
-          <input type="text" id="customerName" placeholder="الاسم الكامل" required>
-        </div>
-        <div class="form-group">
-          <input type="tel" id="customerPhone" placeholder="رقم هاتفك (للاتصال بك)" required>
-        </div>
-        <div class="form-group">
-          <input type="text" id="customerAddress" placeholder="العنوان (المدينة - الحي)" required>
-        </div>
-        <div class="form-group">
-          <textarea rows="4" id="orderDetails" placeholder="تفاصيل الطلب: نوع الأثاث، الأبعاد، اللون المفضل، أي تفاصيل إضافية..." required></textarea>
-        </div>
-        <button type="submit" class="btn-gold">
-          <i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب
-        </button>
+        <div class="form-group"><input type="text" id="customerName" placeholder="الاسم الكامل" required></div>
+        <div class="form-group"><input type="tel" id="customerPhone" placeholder="رقم هاتفك (للاتصال)" required></div>
+        <div class="form-group"><input type="text" id="customerAddress" placeholder="العنوان (المدينة - الحي)" required></div>
+        <div class="form-group"><textarea rows="3" id="orderDetails" placeholder="تفاصيل الطلب: نوع الأثاث، الأبعاد، اللون المفضل..." required></textarea></div>
+        <button type="submit" class="btn-gold"><i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب</button>
       </form>
-      <div id="whatsappFeedback" style="margin-top: 16px; font-size:0.9rem; text-align:center;"></div>
+      <div id="whatsappFeedback" style="margin-top: 14px; font-size:0.85rem; text-align:center;"></div>
     </div>
     <div class="contact-info">
-      <h3>📞 قنوات التواصل المباشر</h3>
-      <p style="margin: 15px 0;"><i class="fas fa-phone-alt" style="color:var(--gold);"></i> <strong>+966 50 896 0266</strong> (واتساب الأعمال – تواصل عبر النموذج أعلاه)</p>
+      <h3>📞 قنوات التواصل</h3>
+      <p style="margin: 12px 0;"><i class="fas fa-phone-alt" style="color:var(--gold);"></i> <strong>+966 50 896 0266</strong> (واتساب الأعمال)</p>
       <p><i class="fas fa-envelope"></i> info@arisalkhazain.sa</p>
-      <hr style="margin: 20px 0;">
-      <h4>تابعونا على منصات التواصل الاجتماعي</h4>
+      <hr style="margin: 18px 0;">
+      <h4>تابعونا على منصات التواصل</h4>
       <div class="social-links">
         <a href="https://web.facebook.com/profile.php?id=61589383824944&locale=ar_AR" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i> فيسبوك</a>
         <a href="https://www.instagram.com/abotalyafurntier/?hl=ar" target="_blank" class="social-icon"><i class="fab fa-instagram"></i> انستجرام</a>
         <a href="https://www.tiktok.com/@arisalkhazayin" target="_blank" class="social-icon"><i class="fab fa-tiktok"></i> تيك توك</a>
       </div>
-      <p style="margin-top: 28px;"><i class="fas fa-map-marker-alt"></i> الرياض - جدة - الدمام، المملكة العربية السعودية</p>
-      <p style="font-size:0.85rem; margin-top:10px;">نخدم جميع مناطق السعودية بأفضل خدمات التوصيل.</p>
+      <p style="margin-top: 24px;"><i class="fas fa-map-marker-alt"></i> الرياض - جدة - الدمام، المملكة العربية السعودية</p>
     </div>
   </div>
 </div>
 <footer>
-  <p>© 2026 أريس الخزائن – أثاث منزلي عصري وأنيق في السعودية. خبرة 20 عاماً في الإبداع.</p>
+  <p>© 2026 أريس الخزائن – أثاث منزلي عصري وأنيق | 20 عاماً من الإتقان</p>
 </footer>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
   (function() {
-    // -------------------- معرض الأعمال (15 صورة) --------------------
+    // --- تحسين السرعة: lazy loading للصور في المعرض، وتقليل استخدام العمليات الثقيلة ---
     const galleryImages = [
       "https://i.ibb.co/HfVLt1z3/Whats-App-Image-2026-03-31-at-2-28-39-AM-2.jpg",
       "https://i.ibb.co/hJZHpdMq/Whats-App-Image-2026-03-31-at-2-28-39-AM-3.jpg",
@@ -437,42 +449,50 @@
       "https://i.ibb.co/3yqFwWST/Whats-App-Image-2026-03-31-at-2-28-53-AM-2.jpg",
       "https://i.ibb.co/gMkcZTYP/Whats-App-Image-2026-03-31-at-2-28-53-AM-3.jpg"
     ];
-    const galleryWrapper = document.getElementById('galleryDynamic');
-    galleryImages.forEach(src => {
-      const slide = document.createElement('div');
-      slide.className = 'swiper-slide';
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = 'أعمال أريس الخزائن';
-      img.loading = 'lazy';
-      img.addEventListener('click', (e) => {
-        e.stopPropagation();
-        document.querySelectorAll('.swiper-slide img').forEach(im => im.classList.remove('active-border'));
-        img.classList.add('active-border');
+    const galleryContainer = document.getElementById('galleryDynamic');
+    if(galleryContainer) {
+      galleryImages.forEach(src => {
+        const slide = document.createElement('div');
+        slide.className = 'swiper-slide';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = 'أعمال أريس الخزائن';
+        img.loading = 'lazy';
+        img.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll('.swiper-slide img').forEach(im => im.classList.remove('active-border'));
+          img.classList.add('active-border');
+        });
+        slide.appendChild(img);
+        galleryContainer.appendChild(slide);
       });
-      slide.appendChild(img);
-      galleryWrapper.appendChild(slide);
-    });
-    new Swiper('.portfolioSwiper', {
-      slidesPerView: 1, spaceBetween: 24, loop: true, autoplay: { delay: 3200, disableOnInteraction: false },
-      pagination: { el: '.swiper-pagination', clickable: true },
+    }
+    // Swiper initialization with performance options (autoHeight off ، passive listeners)
+    const portfolioSwiper = new Swiper('.portfolioSwiper', {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      loop: true,
+      autoplay: { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true },
+      pagination: { el: '.swiper-pagination', clickable: true, dynamicBullets: true },
       navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
-      breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+      breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },
+      touchEventsTarget: 'container',
+      lazy: true
     });
 
-    // -------------------- شريط التصفح الذهبي --------------------
+    // ---- شريط التصفح الذهبي (تحسين خفيف) ----
     const navItems = document.querySelectorAll('.nav-item');
     const glowUnderline = document.getElementById('glowUnderline');
     const navContainer = document.getElementById('navLinks');
     function updateGlow(activeEl) {
-      if(!activeEl) return;
+      if(!activeEl || !navContainer) return;
       const parentRect = navContainer.getBoundingClientRect();
       const activeRect = activeEl.getBoundingClientRect();
-      const leftOffset = activeRect.left - parentRect.left;
-      const widthVal = activeRect.width;
-      glowUnderline.style.width = `${widthVal}px`;
-      glowUnderline.style.right = `${parentRect.right - activeRect.right}px`;
-      glowUnderline.style.left = `${leftOffset}px`;
+      if(parentRect.width === 0) return;
+      const rightOffset = parentRect.right - activeRect.right;
+      glowUnderline.style.width = `${activeRect.width}px`;
+      glowUnderline.style.right = `${rightOffset}px`;
+      glowUnderline.style.left = `${activeRect.left - parentRect.left}px`;
       glowUnderline.style.opacity = '1';
     }
     function setActiveSection(sectionId) {
@@ -485,81 +505,75 @@
       });
     }
     const sections = ['about', 'portfolio', 'expertise', 'contact'];
+    const observerOptions = { threshold: 0.4, rootMargin: "-70px 0px -20px 0px" };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if(entry.isIntersecting) setActiveSection(entry.target.id);
       });
-    }, { threshold: 0.45, rootMargin: "-80px 0px -20px 0px" });
+    }, observerOptions);
     sections.forEach(sec => { const el = document.getElementById(sec); if(el) observer.observe(el); });
     navItems.forEach(item => {
       const link = item.querySelector('a');
-      if(link) link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = item.getAttribute('data-section');
-        const targetElem = document.getElementById(targetId);
-        if(targetElem) { targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' }); setActiveSection(targetId); }
-      });
+      if(link) {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = item.getAttribute('data-section');
+          const targetElem = document.getElementById(targetId);
+          if(targetElem) {
+            targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActiveSection(targetId);
+          }
+        });
+      }
     });
-    setTimeout(() => setActiveSection('about'), 150);
+    setTimeout(() => setActiveSection('about'), 100);
     window.addEventListener('resize', () => { const active = document.querySelector('.nav-item.active-glow'); if(active) updateGlow(active); });
 
-    // -------------------- ربط النموذج بالواتساب (إرسال الطلب عبر واتساب الأعمال) --------------------
-    const whatsappNumber = "966508960266"; // الرقم بدون + أو صفر إضافي حسب صيغة الواتساب API
+    // ---- ربط النموذج بالواتساب المباشر + تحسين تجربة الإرسال السريع ----
+    const whatsappNumber = "966508960266";
     const form = document.getElementById('whatsappForm');
     const feedbackDiv = document.getElementById('whatsappFeedback');
+    if(form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('customerName').value.trim();
+        const phone = document.getElementById('customerPhone').value.trim();
+        const address = document.getElementById('customerAddress').value.trim();
+        const details = document.getElementById('orderDetails').value.trim();
+        if(!name || !phone || !address || !details) {
+          feedbackDiv.innerHTML = '<span style="color:#d9534f;">❌ الرجاء تعبئة جميع الحقول</span>';
+          return;
+        }
+        const phoneValid = /^[\+]?[0-9\-\s\(\)]{5,18}$/.test(phone);
+        if(!phoneValid) {
+          feedbackDiv.innerHTML = '<span style="color:#d9534f;">⚠️ رقم هاتف غير صحيح</span>';
+          return;
+        }
+        const message = `🪑 *طلب جديد من موقع أريس الخزائن* 🪑%0A%0A👤 *الاسم:* ${name}%0A📞 *رقم العميل:* ${phone}%0A📍 *العنوان:* ${address}%0A📦 *تفاصيل الطلب:* %0A${details}%0A%0A✨ *يرجى التواصل مع العميل.*`;
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+        window.open(whatsappUrl, '_blank');
+        feedbackDiv.innerHTML = '<span style="color:#2a7a3b;">✅ تم فتح واتساب التجاري، أرسل الرسالة مباشرة. شكراً لثقتكم</span>';
+        setTimeout(() => { feedbackDiv.innerHTML = ''; }, 5000);
+        form.reset();
+      });
+    }
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      // جلب البيانات
-      const name = document.getElementById('customerName').value.trim();
-      const phone = document.getElementById('customerPhone').value.trim();
-      const address = document.getElementById('customerAddress').value.trim();
-      const details = document.getElementById('orderDetails').value.trim();
-
-      if(!name || !phone || !address || !details) {
-        feedbackDiv.innerHTML = '<span style="color:#d9534f;">❌ يرجى تعبئة جميع الحقول (الاسم، رقم الجوال، العنوان، التفاصيل)</span>';
-        return;
-      }
-      // التحقق من صحة رقم الهاتف (أساسي)
-      const phoneRegex = /^[\+]?[0-9\-\s\(\)]{5,20}$/;
-      if(!phoneRegex.test(phone)) {
-        feedbackDiv.innerHTML = '<span style="color:#d9534f;">⚠️ من فضلك أدخل رقم هاتف صحيح (مثال: 05xxxxxxxx)</span>';
-        return;
-      }
-
-      // بناء النص المرسل إلى واتساب
-      const message = `🪑 *طلب جديد من موقع أريس الخزائن* 🪑%0A%0A👤 *الاسم:* ${name}%0A📞 *رقم العميل:* ${phone}%0A📍 *العنوان:* ${address}%0A📦 *تفاصيل الطلب:* %0A${details}%0A%0A✨ *يرجى التواصل مع العميل في أقرب وقت.* ✨`;
-      // الرابط النهائي لواتساب API
-      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
-      
-      // فتح الواتساب في نافذة جديدة (أو نفسها حسب الجهاز)
-      window.open(whatsappUrl, '_blank');
-      
-      // رسالة تأكيد للمستخدم
-      feedbackDiv.innerHTML = '<span style="color:#2a7a3b;">✅ تم توجيهك إلى واتساب الأعمال. سيتم إرسال طلبك تلقائياً، فقط اضغط على إرسال في الواتساب.</span>';
-      
-      // اختيارياً مسح الحقول بعد ثواني ولكن نتركها لتظهر للمستخدم ثم يمكن إعادة تعيينها يدوياً
-      setTimeout(() => {
-        // لا نمسح البيانات بالكامل لكي لا يضطر لإعادة كتابة في حال فشل الإرسال، فقط نعطي رسالة
-        feedbackDiv.innerHTML = '<span style="color:#5e5b56;">🔄 يمكنك الآن إرسال الرسالة عبر الواتساب، شكراً لثقتكم.</span>';
-      }, 4000);
-      
-      // ليس ضرورياً إعادة تعيين النموذج، لكن يمكن تركه للمستخدم. مع تحسين تجربة المستخدم.
-    });
-
-    // إخفاء ترحيب وإظهار المحتوى
+    // ---- سرعة الإخفاء للترحيب وتحسين الظهور ----
     const overlay = document.getElementById('welcomeOverlay');
     const mainContent = document.getElementById('mainContent');
-    window.addEventListener('load', () => {
+    if(overlay && mainContent) {
+      // تقليل وقت الانتظار لتحسين السرعة
       setTimeout(() => {
         overlay.style.opacity = '0';
         overlay.style.visibility = 'hidden';
         mainContent.style.opacity = '1';
-      }, 2000);
-    });
-
-    // إزالة أي زر واتساب منفصل – تم حذف أيقونة الواتساب الإضافية من القائمة الجانبية. 
-    // الآن فقط زر الإرسال داخل النموذج هو الذي يفتح واتساب الأعمال.
+      }, 1800);
+    }
+    // دعم lazy loading للمحتوى الإضافي
+    if ('loading' in HTMLImageElement.prototype) {
+      const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+      // already supported
+    }
   })();
 </script>
 </body>
